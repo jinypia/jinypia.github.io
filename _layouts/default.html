@@ -1,51 +1,63 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
   <head>
-    <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
-
-    {% include meta.html %}
-
-    <!--[if lt IE 9]>
-      <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-
-    <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
-    <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
-
-    <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
+{% include head.html %}
   </head>
-
   <body>
-    <div class="wrapper-masthead">
-      <div class="container">
-        <header class="masthead clearfix">
-          <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" /></a>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
-          <div class="site-info">
-            <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-            <p class="site-description">{{ site.description }}</p>
-          </div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <span class="brand-badge" aria-hidden="true">☀️</span>
+          <span class="brand-text">반짝 두뇌 놀이터</span>
+        </a>
 
-          <nav>
-            <a href="{{ site.baseurl }}/">Blog</a>
-            <a href="{{ site.baseurl }}/about">About</a>
-          </nav>
-        </header>
+        <nav class="site-nav" aria-label="주요 메뉴">
+          {% for item in site.nav %}
+            {% assign is_external = item.url contains 'http' %}
+            <a href="{% if is_external %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"
+               class="nav-link{% if page.nav_key == item.title %} is-active{% endif %}"
+               {% if is_external %}target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>
+          {% endfor %}
+        </nav>
       </div>
-    </div>
+    </header>
 
-    <div id="main" role="main" class="container">
+    <main id="main" class="site-main">
       {{ content }}
-    </div>
+    </main>
 
-    <div class="wrapper-footer">
-      <div class="container">
-        <footer class="footer">
-          {% include svg-icons.html %}
-        </footer>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-col">
+          <p class="footer-brand">☀️ {{ site.title }}</p>
+          <p class="footer-text">
+            로그인·회원가입·서버 저장 없이 브라우저에서 바로 즐기는 무료 두뇌 놀이 9종과
+            게임별 공략 가이드를 제공합니다.
+          </p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">바로가기</p>
+          <ul class="footer-links">
+            <li><a href="{{ site.app_url }}" target="_blank" rel="noopener">게임 바로가기</a></li>
+            <li><a href="{{ '/guide/' | relative_url }}">게임 가이드</a></li>
+            <li><a href="{{ '/about/' | relative_url }}">사이트 소개</a></li>
+            <li><a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a></li>
+            <li><a href="{{ '/contact/' | relative_url }}">문의하기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">운영</p>
+          <p class="footer-text">
+            운영자 {{ site.author.name }} ({{ site.author.handle }})<br />
+            문의 <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+          </p>
+        </div>
       </div>
-    </div>
-
-    {% include analytics.html %}
+      <div class="wrap footer-bottom">
+        <p>© 2026 {{ site.author.name }}. 직접 만들고 운영하는 개인 사이트입니다.</p>
+      </div>
+    </footer>
   </body>
 </html>

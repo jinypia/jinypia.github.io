@@ -1,0 +1,31 @@
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} — 무료 두뇌 놀이 9종{% endif %}</title>
+
+  {% assign page_desc = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines %}
+  <meta name="description" content="{{ page_desc | truncate: 155 }}" />
+  <meta name="author" content="{{ site.author.name }}" />
+  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}" />
+  <meta name="theme-color" content="#1B6B4A" />
+
+  <meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}" />
+  <meta property="og:site_name" content="{{ site.title }}" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} — 무료 두뇌 놀이 9종{% endif %}" />
+  <meta property="og:description" content="{{ page_desc | truncate: 155 }}" />
+  <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}" />
+  <meta property="og:image" content="https://jinypia.github.io/simple-brain-games/assets/og-image.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}" />
+  <meta name="twitter:description" content="{{ page_desc | truncate: 155 }}" />
+  <meta name="twitter:image" content="https://jinypia.github.io/simple-brain-games/assets/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="{{ site.app_url }}assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="{{ site.app_url }}assets/icon-192.png" />
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}" />
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9378823482882988"
+     crossorigin="anonymous"></script>

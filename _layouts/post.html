@@ -2,16 +2,41 @@
 layout: default
 ---
 
-<article class="post">
-  <h1>{{ page.title }}</h1>
+<div class="wrap article-wrap">
+  <article class="post">
+    <header class="post-header">
+      <p class="eyebrow">게임 가이드</p>
+      <h1>{{ page.title }}</h1>
+      <p class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+        {% if page.game %} · <a href="{{ site.app_url }}?game={{ page.game }}" target="_blank" rel="noopener">{{ page.game_name }} 바로 플레이</a>{% endif %}
+      </p>
+      {% if page.description %}<p class="page-lead">{{ page.description }}</p>{% endif %}
+    </header>
 
-  <div class="entry">
-    {{ content }}
-  </div>
+    <div class="entry">
+      {{ content }}
+    </div>
 
-  <div class="date">
-    Written on {{ page.date | date: "%B %e, %Y" }}
-  </div>
+    <div class="post-cta">
+      <p><strong>{{ page.game_name | default: "반짝 두뇌 놀이터" }}</strong>는 설치도 로그인도 없이 지금 바로 시작할 수 있습니다.</p>
+      <p>
+        <a class="btn btn-primary" href="{{ site.app_url }}{% if page.game %}?game={{ page.game }}{% endif %}" target="_blank" rel="noopener">지금 플레이하기</a>
+        <a class="btn btn-ghost" href="{{ '/guide/' | relative_url }}">다른 게임 가이드 보기</a>
+      </p>
+    </div>
 
-  {% include disqus.html %}
-</article>
+    <aside class="related">
+      <h2>함께 읽으면 좋은 글</h2>
+      <ul>
+        {% assign shown = 0 %}
+        {% for p in site.posts %}
+          {% if p.url != page.url and shown < 3 %}
+          <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+          {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </aside>
+  </article>
+</div>

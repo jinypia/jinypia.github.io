@@ -1,0 +1,62 @@
+- name: 큰글씨 쉬운 스도쿠
+  key: sudoku
+  emoji: "🧩"
+  levels: "쉬움 4×4 · 보통 6×6 · 도전 9×9"
+  tagline: "4×4부터 9×9까지, 단계별로 늘려 가는 논리 퍼즐"
+  guide: /guide/sudoku/
+
+- name: 화투 그림 짝맞추기
+  key: hwatu
+  emoji: "🎴"
+  levels: "쉬움 8장 · 보통 12장 · 도전 16장"
+  tagline: "민화투 그림 8쌍으로 즐기는 기억력 짝맞추기"
+  guide: /guide/hwatu/
+
+- name: 속담 · 사자성어 빈칸 완성
+  key: proverb
+  emoji: "📜"
+  levels: "속담 · 사자성어 · 종합 10문제"
+  tagline: "빈칸을 채우며 우리말 표현 62문항을 익히는 어휘 놀이"
+  guide: /guide/proverb/
+
+- name: 초성 퀴즈
+  key: choseong
+  emoji: "🔤"
+  levels: "전체 종합 · 음식·자연 · 사물·생활"
+  tagline: "초성만 보고 단어를 떠올리는 어휘 순발력 퀴즈"
+  guide: /guide/choseong/
+
+- name: 숫자 순발력 1 to 25
+  key: numrush
+  emoji: "🔢"
+  levels: "5×5 · 1~25 순서 터치"
+  tagline: "1부터 25까지 순서대로, 시선 이동을 단축하는 기록 도전"
+  guide: /guide/numrush/
+
+- name: 다른 색깔 찾기
+  key: color
+  emoji: "🎨"
+  levels: "45초 타임어택 · 2×2 → 6×6"
+  tagline: "미세한 색 차이를 찾아내는 시각 집중력 게임"
+  guide: /guide/color/
+
+- name: 스피드 암산
+  key: math
+  emoji: "➗"
+  levels: "쉬움(덧셈·뺄셈) · 보통(+곱셈)"
+  tagline: "15문항 연속 암산으로 계산 속도와 정확도를 함께"
+  guide: /guide/math/
+
+- name: 깜빡 기억력
+  key: memory
+  emoji: "💡"
+  levels: "2×2 패드 · 20단계 시퀀스"
+  tagline: "색·도형·숫자와 음계로 기억하는 순서 기억 훈련"
+  guide: /guide/memory/
+
+- name: 청개구리 가위바위보
+  key: rps
+  emoji: "🐸"
+  levels: "20문항 · 이기세요 / 지세요"
+  tagline: "지시를 뒤집어 생각하는 인지 전환 순발력 놀이"
+  guide: /guide/rps/

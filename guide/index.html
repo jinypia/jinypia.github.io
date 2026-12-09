@@ -1,0 +1,39 @@
+---
+layout: page
+title: 게임 가이드
+eyebrow: GUIDE
+description: 반짝 두뇌 놀이터 9종 게임의 규칙, 난이도 구성, 기록을 올리는 요령과 두뇌 자극 포인트를 게임별로 정리했습니다.
+permalink: /guide/
+nav_key: 가이드
+---
+
+게임마다 한 번씩 읽어 두면 도움이 되는 내용을 정리했습니다. 규칙과 난이도 구성,
+초보자가 자주 막히는 지점, 기록을 조금이라도 줄이는 요령, 그리고 그 게임이 자극하는
+인지 영역을 함께 담았습니다. 원하는 게임을 골라 읽고 바로 한 판 시작해 보세요.
+
+<ul class="post-list">
+  {% for post in site.posts %}
+  <li>
+    <span class="post-date">{{ post.date | date: "%Y년 %-m월 %-d일" }}</span>
+    <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {% if post.description %}<p class="post-desc">{{ post.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+
+<h2>처음 오셨다면</h2>
+
+<p>
+  9종을 모두 해 볼 필요는 없습니다. <strong>1분 안에 끝나는 놀이</strong>를 원한다면
+  <a href="{{ '/guide/numrush/' | relative_url }}">숫자 순발력</a>이나
+  <a href="{{ '/guide/color/' | relative_url }}">다른 색깔 찾기</a>,
+  <strong>차분하게 생각하는 놀이</strong>를 원한다면
+  <a href="{{ '/guide/sudoku/' | relative_url }}">스도쿠</a>나
+  <a href="{{ '/guide/proverb/' | relative_url }}">속담·사자성어</a>부터 시작해 보세요.
+  말로 된 문제가 부담스럽다면 <a href="{{ '/guide/hwatu/' | relative_url }}">화투 짝맞추기</a>나
+  <a href="{{ '/guide/memory/' | relative_url }}">깜빡 기억력</a>이 좋습니다.
+</p>
+
+<p>
+  <a class="btn btn-primary" href="{{ site.app_url }}" target="_blank" rel="noopener">게임 전체 보기</a>
+</p>

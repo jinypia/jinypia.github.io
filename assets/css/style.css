@@ -354,6 +354,10 @@ pre.diagram {
   .sudoku-grid.sudoku-answer td { height: 8mm; }
   .quiz-part { margin: 10px 0 2px; }
   .entry blockquote, .note-box { background: #fff; border: 1px solid #999; }
+  .entry table, .entry th, .entry td { border-color: #888 !important; }
+  .entry th { background: #EFEFEF !important; color: #000; }
+  .tag-line li { background: none; border: 0; padding: 0 10px 0 0; color: #333; }
+  .sudoku-answer-box { page-break-before: auto; }
 }
 
 .sudoku-answer-box { margin: 14px 0 4px; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }

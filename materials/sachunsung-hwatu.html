@@ -90,23 +90,40 @@ nav_key: 자료실
     <strong>판의 바깥 여백도 지나갈 수 있습니다.</strong> 대각선으로는 이어지지 않습니다.</li>
 </ol>
 
-<pre class="diagram">① 직선 1개  ── 가장 빠르고 확실한 연결
+<div class="rule-figures">
+  <figure class="rule-figure">
+    <svg viewBox="0 0 220 84" role="img" aria-label="같은 줄에 있는 두 패를 직선 하나로 잇는 그림">
+      <rect class="tile" x="16" y="26" width="28" height="28" rx="5"></rect>
+      <text class="tile-label" x="30" y="45">A</text>
+      <rect class="tile" x="150" y="26" width="28" height="28" rx="5"></rect>
+      <text class="tile-label" x="164" y="45">A</text>
+      <path class="link" d="M44 40 H150"></path>
+    </svg>
+    <figcaption><strong>① 직선 1개</strong>같은 줄에 있고 사이가 비어 있으면 바로 연결됩니다.</figcaption>
+  </figure>
 
-   [A] · · · · [A]
-    └───────────┘
+  <figure class="rule-figure">
+    <svg viewBox="0 0 220 84" role="img" aria-label="한 번 꺾여 이어지는 두 패">
+      <rect class="tile" x="16" y="6" width="28" height="28" rx="5"></rect>
+      <text class="tile-label" x="30" y="25">A</text>
+      <rect class="tile" x="150" y="46" width="28" height="28" rx="5"></rect>
+      <text class="tile-label" x="164" y="65">A</text>
+      <path class="link" d="M30 34 V60 H150"></path>
+    </svg>
+    <figcaption><strong>② 꺾임 1회 (선 2개)</strong>아래로 나간 뒤 옆으로 가서 닿으면 됩니다.</figcaption>
+  </figure>
 
-② 꺾임 1회  ── 선 2개
-
-   [A] · · · · · ·
-    │
-    └──────────┐
-               │
-   · · · · · · [A]
-
-③ 꺾임 2회  ── 선 3개, 판 바깥 여백을 지나감
-
-   [A] ─ ┐            ┌ ─ [A]
-         └────────────┘</pre>
+  <figure class="rule-figure">
+    <svg viewBox="0 0 220 84" role="img" aria-label="판 바깥 여백을 지나 두 번 꺾여 이어지는 두 패">
+      <rect class="tile" x="16" y="28" width="28" height="28" rx="5"></rect>
+      <text class="tile-label" x="30" y="47">A</text>
+      <rect class="tile" x="150" y="28" width="28" height="28" rx="5"></rect>
+      <text class="tile-label" x="164" y="47">A</text>
+      <path class="link" d="M30 28 V10 H164 V28"></path>
+    </svg>
+    <figcaption><strong>③ 꺾임 2회 (선 3개)</strong>판 위쪽 여백처럼 <em>바깥</em>을 지나갈 수 있습니다.</figcaption>
+  </figure>
+</div>
 
 <p>
   세 번째 그림이 사천성의 핵심입니다. 판 가장자리에 있는 패는 <strong>바깥 여백을 길게 쓸 수

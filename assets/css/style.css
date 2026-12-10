@@ -210,3 +210,147 @@ section.block > h2 {
   .site-nav { gap: 2px; }
   .nav-link { padding: 6px 9px; font-size: 14px; }
 }
+
+/* ── 자료실: 공통 ─────────────────────── */
+.card-grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  padding: 0; margin: 0 0 12px; list-style: none;
+}
+.card-grid > li {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
+}
+.card-grid h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.01em; }
+.card-grid h3 a { color: var(--ink); }
+.card-grid p { margin: 0 0 10px; font-size: 15px; color: var(--ink-soft); }
+.card-grid .card-meta { font-size: 13.5px; color: var(--green-dark); }
+.tag-line {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none;
+}
+.tag-line li {
+  font-size: 13px; color: var(--green-dark); background: var(--green-soft);
+  border-radius: 999px; padding: 3px 10px;
+}
+.note-box {
+  margin: 24px 0; padding: 16px 18px; border-radius: 10px;
+  background: #FBF6EC; border: 1px solid #EBDCC0; font-size: 15.5px; color: var(--ink-soft);
+}
+.note-box p { margin: 0 0 10px; }
+.note-box p:last-child { margin-bottom: 0; }
+.toc {
+  margin: 0 0 8px; padding: 16px 20px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--surface); font-size: 15.5px;
+}
+.toc p { margin: 0 0 8px; font-weight: 700; }
+.toc ol { margin: 0; padding-left: 20px; }
+.toc li { margin-bottom: 4px; }
+
+/* ── 자료실: 퀴즈 목록 ─────────────────── */
+.print-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.print-toolbar button {
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+  padding: 10px 16px; border-radius: 999px; border: 1px solid var(--green);
+  background: #fff; color: var(--green-dark);
+}
+.print-toolbar button:hover { background: var(--green-soft); }
+.print-toolbar button.primary { background: var(--green); color: #fff; }
+.print-note { font-size: 14px; color: var(--ink-soft); margin: 0 0 26px; }
+
+.quiz-part { margin: 34px 0 6px; }
+.quiz-part .quiz-part-note { margin: 0 0 6px; font-size: 15px; color: var(--ink-soft); }
+.quiz-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.quiz-item { border-bottom: 1px solid var(--line); }
+.quiz-item details > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: baseline;
+  gap: 12px; padding: 11px 2px;
+}
+.quiz-item details > summary::-webkit-details-marker { display: none; }
+.quiz-item .q-num {
+  font-size: 13px; font-weight: 800; color: var(--accent);
+  min-width: 2.1em; font-variant-numeric: tabular-nums;
+}
+.quiz-item .q-choseong {
+  flex: 1; font-weight: 700; font-size: 18px; letter-spacing: 0.06em;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+.quiz-item .q-words {
+  font-size: 12.5px; color: var(--ink-soft); background: var(--green-soft);
+  border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+}
+.quiz-item details[open] > summary .q-choseong { color: var(--green-dark); }
+.quiz-item .q-answer { padding: 0 0 14px 3.4em; font-size: 16px; }
+.quiz-item .q-answer strong { color: var(--green-dark); font-size: 17px; }
+.quiz-item .q-meaning { color: var(--ink-soft); font-size: 15px; }
+
+/* ── 자료실: 인쇄용 스도쿠 ─────────────── */
+.sudoku-pack {
+  display: grid; gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  margin: 18px 0 10px;
+}
+.sudoku-card { text-align: center; }
+.sudoku-card .sudoku-label { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--green-dark); }
+.sudoku-grid {
+  border-collapse: collapse; margin: 0 auto; width: 100%; max-width: 240px;
+  font-size: 20px; font-variant-numeric: tabular-nums;
+}
+.sudoku-grid td {
+  border: 1px solid #C9C2B2; width: 25%; height: 52px; text-align: center;
+  color: var(--ink);
+}
+.sudoku-grid td.r { border-left: 2px solid var(--ink-soft); }
+.sudoku-grid td.b { border-top: 2px solid var(--ink-soft); }
+.sudoku-grid td.blank { background: #FCFBF6; }
+.sudoku-grid.sudoku-answer { font-size: 16px; color: var(--ink-soft); max-width: 190px; }
+.sudoku-grid.sudoku-answer td { height: 34px; }
+.routine-table { font-size: 14.5px; }
+.routine-table td, .routine-table th { text-align: center; }
+.routine-table td:first-child, .routine-table th:first-child { text-align: left; }
+.routine-table td.check { color: #B9B2A2; }
+
+pre.diagram {
+  background: #F7F5EF; border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 18px; font-size: 15px; line-height: 1.6; overflow-x: auto;
+  font-family: "D2Coding", "Courier New", monospace; color: var(--ink-soft);
+}
+
+/* ── 인쇄 최적화 (A4) ─────────────────── */
+@media print {
+  @page { margin: 14mm 12mm; }
+  html { font-size: 10.5pt; }
+  body { background: #fff; color: #000; font-size: 10.5pt; line-height: 1.55; }
+  a { color: #000 !important; text-decoration: none !important; }
+  .site-header, .site-footer, .skip-link, .post-cta, .related,
+  .print-toolbar, .print-note, .no-print, .toc, .hero-actions, .more-link {
+    display: none !important;
+  }
+  .wrap, .article-wrap .post, .page { max-width: none; width: auto; padding: 0; }
+  .site-main { padding: 0; }
+  .page-header h1, .post-header h1 { font-size: 17pt; margin-bottom: 6px; }
+  .page-lead { font-size: 10.5pt; }
+  .entry h2 { font-size: 13pt; margin: 14px 0 6px; page-break-after: avoid; }
+  .entry h3 { font-size: 11.5pt; page-break-after: avoid; }
+  .entry p, .entry li { orphans: 2; widows: 2; }
+  table, pre, figure, .note-box, .sudoku-card { page-break-inside: avoid; }
+  .entry table { font-size: 9.5pt; }
+  .entry th, .entry td { padding: 4px 6px; }
+  .quiz-list { column-count: 2; column-gap: 10mm; }
+  .quiz-item { break-inside: avoid; page-break-inside: avoid; border-bottom: 1px dotted #999; }
+  .quiz-item details > summary { padding: 3px 0; display: block; }
+  .quiz-item .q-num { display: inline-block; min-width: 1.9em; }
+  .quiz-item .q-choseong { font-size: 10.5pt; letter-spacing: 0.02em; }
+  .quiz-item .q-words { display: none; }
+  .quiz-item .q-answer { padding: 0 0 5px 1.9em; font-size: 9.5pt; }
+  .quiz-item .q-answer strong { font-size: 10pt; }
+  .quiz-item .q-meaning { font-size: 9pt; }
+  .sudoku-pack { grid-template-columns: repeat(4, 1fr); gap: 6mm; }
+  .sudoku-grid { font-size: 14pt; }
+  .sudoku-grid td { height: 12mm; border-color: #555; }
+  .sudoku-grid td.r { border-left: 1.5pt solid #000; }
+  .sudoku-grid td.b { border-top: 1.5pt solid #000; }
+  .sudoku-grid.sudoku-answer { font-size: 10pt; }
+  .sudoku-grid.sudoku-answer td { height: 8mm; }
+  .quiz-part { margin: 10px 0 2px; }
+  .entry blockquote, .note-box { background: #fff; border: 1px solid #999; }
+}
